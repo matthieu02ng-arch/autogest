@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Garage</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <h1>AutoGEST</h1>
+<img src="https://picsum.photos/400/200" alt="Un garage automobile">
+<p>Le logiciel qui aide les garages à gérer leurs clients.</p>
+
+<h2>Pourquoi AutoGEST ?</h2>
+
+<div class="cartes">
+  <div class="carte">
+    <h3>moins d'appels manqués</h3>
+    <p>Vos clients laissent un message, vous les rappeler quand vous êtes libres.</p>
+  </div>
+  <div class="carte">
+    <h3> rappels automatiques</h3>
+    <p>Vos clients reçoivent un SMS avant leur rendez-vous.</p>
+  </div>
+  <div class="carte">
+    <h3> planning centralisé</h3>
+    <p>Tous vos rendez-vous au même endroit.</p>
+  </div>
+  <di class="carte">
+    <h3>Factures en 2 clics</h3>
+    <p>Créez et envoyez vos factures en un instant.</p>
+  </div>
+  </div>    
+
+<h2>Combien ça coûte ?</h2>
+<button id="bascule">Voir les prix annuels</button>
+<div class="tarifs">
+  <div class="carte">
+    <h3>Essentiel</h3>
+    <p class="prix" id="prix-essentiel">29€ / mois</p>
+    <p>Planning et rappels automatiques</p>
+  </div>
+  <div class="carte populaire">
+    <h3>Pro</h3>
+    <p class="prix" id="prix-pro">49€ / mois</p>
+    <p>Tout l'essentiel + la facturation</p>
+  </div>
+</div>
+
+<h2>Ajoute un rendez-vous</h2>
+
+<div class="formulaire">
+  <input id="rdv-jour" placeholder="Jour (ex : Lundi)">
+  <input id="rdv-heure" placeholder="heure (ex : 9h)">
+  <input id="rdv-voiture" placeholder="Voiture">
+  <input id="rdv-prestation" placeholder="Prestation">
+  <input id="rdv-prix" type="number" placeholder="Prix">
+</div>
+
+<div>
+  <button id="ajouter-rdv">Ajouter</button>
+  <button id="effacer-tout">Tout effacer</button>
+</div> 
+
+
+
+<h2>Prochains rendez-vous</h2>
+<ul id="liste-rdv"></ul>
+<p id="compteur"></p>
+<p id="total"></p>
+<p id="compteur-lundi"></p>   
+
+<input id="email" type="email" placeholder="votre e-mail">
+
+<button id="essai">Essayez gratuitement</button>
+<p id="message"></p>
+<p>Une question ? <a href="mailto:contact@autogest.fr">Écrivez-nous</a></p>
+<p>Pour toute information <a href="https://www.google.fr">Cliquez ici</a></p>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
