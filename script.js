@@ -151,9 +151,8 @@ async function afficherMeteo() {
   console.log(donnees);
 
   const temperature = donnees.current.temperature_2m;
-  zoneMeteo.textContent = "Il fait actuellement " + temperature + " °C à Paris";
-  const vitesseVent = donnees.vurrent.wind_speed_10m;
-  zoneMeteo.textContent = "Le vent souffle à " + vitesseVENT + 3 " km/h";
+  const vitesseVent = donnees.current.wind_speed_10m;
+  zoneMeteo.textContent = "Il fait actuellement " + temperature + " °C à Paris, avec un vent de " + vitesseVent + " km/h";  
 }
 
 afficherMeteo();
