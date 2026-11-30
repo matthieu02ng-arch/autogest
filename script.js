@@ -163,7 +163,7 @@ async function afficherMeteo() {
   return;
 }
 
-const lieu = donneesGeo.résults[0];
+const lieu = donneesGeo.results[0];
 
 
 // 2. Demander la météo à ces coordonnées
