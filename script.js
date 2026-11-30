@@ -142,17 +142,37 @@ boutonEffacer.addEventListener("click", function () {
 });
 
 const zoneMeteo = document.querySelector("#meteo");
+const champVille = document.querySelector("#ville");
+const boutonMeteo = document.querySelector("#chercher-meteo");
 
 async function afficherMeteo() {
-  const adresse = "https://api.open-meteo.com/v1/forecast?latitude=48.85&longitude=2.35&current=temperature_2m,wind_speed_10m";
+ const ville = champVille.Value;
+ zoneMeteo.textContent = "Recherche en cours...";
 
-  const reponse = await fetch(adresse);
-  const donnees = await reponse.json();
-  console.log(donnees);
 
-  const temperature = donnees.current.temperature_2m;
-  const vitesseVent = donnees.current.wind_speed_10m;
-  zoneMeteo.textContent = "Il fait actuellement " + temperature + " °C à Paris, avec un vent de " + vitesseVent + " km/h";  
+ // 1. Trouver les coordonnées de la ville
+ const adresseGeo = "https://geocoding-api.open-meteo.com/v1/search?name=" + ville + "&count=1&language=fr";
+ const reponseGeo = await fetch(adresseGeo);
+ const donneesGeo = await reponseGeo.json();
+
+ if (!donneesGeo.results) {
+  zoneMeteo.textContent = "Ville introuvable.";
+  return;
 }
 
-afficherMeteo();
+const lieu = donneesGeo.résult[0];
+
+
+// 2. Demander la météo à ces coordonnées
+const adresseMeteo = "https://api.open-meteo.com/v1/forecast?latitude=" + lieu.latitude + "&current=temperature_2m,wind_speed_10m";
+const reponseMeteo = await fetch(adresseMeteo);
+const donneesMeteo = await reponseMeteo.json();
+
+
+// 3. Afficher le résultat
+const temperature = donneesMeteo.current.temperature_2m;
+const vitesseVent = donneesMeteo.current.wind_speed_10m;
+zoneMeteo.textContent = "Il fait actuellement " + temperature + " °C à " + lieu.name + ", avec un vent de " + vitesseVent + " km/h";
+}
+
+boutonMeteo.addEventListener("click", afficherMeteo);
