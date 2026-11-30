@@ -140,3 +140,20 @@ boutonEffacer.addEventListener("click", function () {
   sauvegarder();
   afficherRendezVous();
 });
+
+const zoneMeteo = document.querySelector("#meteo");
+
+async function afficherMeteo() {
+  const adresse = "https://api.open-meteo.com/v1/forecast?latitude=48.85&longitude=2.35&current=temperature_2m,wind_speed_10m";
+
+  const reponse = await fetch(adresse);
+  const donnees = await reponse.json();
+  console.log(donnees);
+
+  const temperature = donnees.current.temperature_2m;
+  zoneMeteo.textContent = "Il fait actuellement " + temperature + " °C à Paris";
+  const vitesseVent = donnees.vurrent.wind_speed_10m;
+  zoneMeteo.textContent = "Le vent souffle à " + vitesseVENT + 3 " km/h";
+}
+
+afficherMeteo();
