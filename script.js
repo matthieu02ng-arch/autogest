@@ -167,7 +167,7 @@ const lieu = donneesGeo.results[0];
 
 
 // 2. Demander la météo à ces coordonnées
-const adresseMeteo = "https://api.open-meteo.com/v1/forecast?latitude=" + lieu.latitude + "&current=temperature_2m,wind_speed_10m";
+const adresseMeteo = "https://api.open-meteo.com/v1/forecast?latitude=" + lieu.latitude + "&longitude=" + lieu.longitude + "&current=temperature_2m,wind_speed_10m";
 const reponseMeteo = await fetch(adresseMeteo);
 const donneesMeteo = await reponseMeteo.json();
 
