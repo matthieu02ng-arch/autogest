@@ -146,24 +146,24 @@ const champVille = document.querySelector("#ville");
 const boutonMeteo = document.querySelector("#chercher-meteo");
 
 async function afficherMeteo() {
- const ville = champVille.Value;
+ const ville = champVille.value;
  zoneMeteo.textContent = "Recherche en cours...";
 
 
  // 1. Trouver les coordonnées de la ville
  const adresseGeo = "https://geocoding-api.open-meteo.com/v1/search?name=" + ville + "&count=1&language=fr";
- console.log(donneesGeo)      // <- la question posée
+ console.log(adresseGeo)      //  <-  la question posée
 
  const reponseGeo = await fetch(adresseGeo);
  const donneesGeo = await reponseGeo.json();
- console.log(donneesGeo)
+ console.log(donneesGeo);
 
  if (!donneesGeo.results) {
   zoneMeteo.textContent = "Ville introuvable.";
   return;
 }
 
-const lieu = donneesGeo.résult[0];
+const lieu = donneesGeo.résults[0];
 
 
 // 2. Demander la météo à ces coordonnées
