@@ -152,8 +152,11 @@ async function afficherMeteo() {
 
  // 1. Trouver les coordonnées de la ville
  const adresseGeo = "https://geocoding-api.open-meteo.com/v1/search?name=" + ville + "&count=1&language=fr";
+ console.log(donneesGeo)      // <- la question posée
+
  const reponseGeo = await fetch(adresseGeo);
  const donneesGeo = await reponseGeo.json();
+ console.log(donneesGeo)
 
  if (!donneesGeo.results) {
   zoneMeteo.textContent = "Ville introuvable.";
